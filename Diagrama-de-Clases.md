@@ -33,33 +33,7 @@
 ```markdown
 # 🔍 Relaciones de Dependencia UML (Servidor + Cliente)
 
----
-
-## 🖥 **Servidor (MVC)**
-
-### 1. **`ServidorVista` ➔ `Controlador` (Composición)**
-- **Tipo**: Composición (🖤 línea sólida con diamante negro en UML).
-- **Explicación**:  
-  La Vista (`ServidorVista`) **crea y posee** al Controlador. Ambos comparten ciclo de vida: si se destruye la Vista, también se destruye el Controlador.
-- **Código**:  
-  ```python
-  class ServidorVista:
-      def __init__(self):
-          self.controlador = Controlador()  # Creación directa
-  ```
-
-### 2. **`Controlador` ➔ `BaseDeDatos` (Composición)**
-- **Tipo**: Composición (🖤 línea sólida con diamante negro).  
-- **Explicación**:  
-  El Controlador **contiene** el Modelo (`BaseDeDatos`). Accede directamente a la lógica de persistencia de datos.
-- **Código**:  
-  ```python
-  class Controlador:
-      def __init__(self):
-          self.db = BaseDeDatos()  # Instancia única del Modelo
-  ```
-
----
+--- 
 
 ## 📱 **Cliente (MVC)**
 
@@ -105,19 +79,6 @@
   def main(page):
       ClienteVista(page)  # Creación sin retención de referencia
   ```
-
----
-
-## 🔑 **Clave de Símbolos UML**
-- **Composición (🖤)**:  
-  Línea sólida + diamante negro. Indica **posesión fuerte** (el objeto contenedor gestiona el ciclo de vida del contenido).  
-  Ej: `ServidorVista` → `Controlador`.
-
-- **Dependencia (`----->`)**:  
-  Línea discontinua + flecha. Indica **uso temporal** sin posesión.  
-  Ej: `Controlador` usa métodos de `Vista`.
-
----
 
 **✅ Validación del MVC**:  
 Ambos lados (servidor/cliente) cumplen con la separación de responsabilidades:
