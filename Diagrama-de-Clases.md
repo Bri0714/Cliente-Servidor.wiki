@@ -1,3 +1,5 @@
+## SERVIDOR 
+
 ![Diagrama de Clases  (3)](https://github.com/user-attachments/assets/53c1fe77-9fbb-4c07-99b8-6f28df0f96df)
 
 ## 📌 Relaciones de Dependencia en el Diagrama UML
@@ -12,3 +14,11 @@
   class ServidorVista:
       def __init__(self):
           self.controlador = Controlador()  # Instancia directa del Controlador
+
+### 1. **`Controlador → BaseDeDatos (Dependencia "use")**
+- **Descripción**:  
+   El Controlador usa el Modelo (BaseDeDatos) para acceder y manipular los datos de la base de datos
+
+class Controlador:
+    def __init__(self):
+        self.db = BaseDeDatos()  # Instancia directa del Modelo (BD)
