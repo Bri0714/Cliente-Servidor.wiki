@@ -19,6 +19,8 @@
 - **Descripción**:  
    El Controlador usa el Modelo (BaseDeDatos) para acceder y manipular los datos de la base de datos
 
-class Controlador:
+- **En Código**:  
+  ```python
+ class Controlador:
     def __init__(self):
         self.db = BaseDeDatos()  # Instancia directa del Modelo (BD)
