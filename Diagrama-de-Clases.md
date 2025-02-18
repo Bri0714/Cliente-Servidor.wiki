@@ -30,9 +30,7 @@
 
 ![Diagrama de Clases  (4)](https://github.com/user-attachments/assets/0d7cd927-06ec-465a-96dc-024ae89a4b4a)
 
-```markdown
-# 🔍 Relaciones de Dependencia UML (Servidor + Cliente)
---- 
+
 ## 📌 Relaciones de Dependencia en el Diagrama UML
 
 ### 1. **`ClienteVista` ➔ `ClienteControlador` (Composición)**
