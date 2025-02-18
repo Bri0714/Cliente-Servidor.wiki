@@ -32,13 +32,11 @@
 
 ```markdown
 # 🔍 Relaciones de Dependencia UML (Servidor + Cliente)
-
 --- 
-
-## 📱 **Cliente (MVC)**
+## 📌 Relaciones de Dependencia en el Diagrama UML
 
 ### 1. **`ClienteVista` ➔ `ClienteControlador` (Composición)**
-- **Tipo**: Composición (🖤 línea sólida con diamante negro).  
+
 - **Explicación**:  
   La Vista (`ClienteVista`) inicializa y **posee** al Controlador. Relación fuerte: el Controlador no existe sin la Vista.
 - **Código**:  
@@ -49,7 +47,7 @@
   ```
 
 ### 2. **`ClienteControlador` ➔ `ClienteModelo` (Composición)**
-- **Tipo**: Composición (🖤 línea sólida con diamante negro).  
+ 
 - **Explicación**:  
   El Controlador **gestiona** el Modelo (`ClienteModelo`), encargado de comunicarse con el servidor.
 - **Código**:  
@@ -60,7 +58,7 @@
   ```
 
 ### 3. **`ClienteControlador` ⇢ `ClienteVista` (Dependencia)**
-- **Tipo**: Dependencia (`----->` línea discontinua con flecha).  
+
 - **Explicación**:  
   El Controlador **usa métodos** de la Vista para actualizar la interfaz (ej: `mostrar_clientes()`), pero no la posee.
 - **Código**:  
@@ -71,7 +69,7 @@
   ```
 
 ### 4. **`Main` ⇢ `ClienteVista` (Dependencia)**
-- **Tipo**: Dependencia (`----->` línea discontinua con flecha).  
+
 - **Explicación**:  
   La clase `Main` inicia la Vista (`ClienteVista`) pero no la controla después de su creación.
 - **Código**:  
