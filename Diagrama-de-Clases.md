@@ -21,6 +21,6 @@
 
 - **En Código**:  
   ```python
- class Controlador:
+  class Controlador:
     def __init__(self):
         self.db = BaseDeDatos()  # Instancia directa del Modelo (BD)
