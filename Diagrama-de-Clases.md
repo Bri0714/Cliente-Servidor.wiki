@@ -24,3 +24,8 @@
   class Controlador:
     def __init__(self):
         self.db = BaseDeDatos()  # Instancia directa del Modelo (BD)
+
+
+## CLIENTE
+
+![Diagrama de Clases  (4)](https://github.com/user-attachments/assets/0d7cd927-06ec-465a-96dc-024ae89a4b4a)
