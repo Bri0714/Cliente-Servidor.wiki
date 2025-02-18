@@ -2,4 +2,6 @@
 
 | Código | Nombre clave | Prioridad |
 | ------------- | ------------- | ------------- |
-|[Cu01]() | Consultar tarjetas de credito | alta |
+|[Cu01]() | Consultar un cliente y sus tarjetas de crédito | alta |
+|[Cu02]() | Consultar el Historial de una Tarjeta de Crédito | media |
+|[Cu03]() | Manejo de Múltiples Conexiones | alta |
