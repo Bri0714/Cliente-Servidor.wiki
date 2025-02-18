@@ -6,8 +6,6 @@
 - **Descripción**:  
   La Vista (`ServidorVista`) **usa** al Controlador para procesar las peticiones recibidas desde los clientes.
 
-- **Tipo de Relación**:  
-  **Asociación de composición** (línea continua con flecha sólida en UML, aunque conceptualmente es una dependencia "use").
 
 - **En Código**:  
   ```python
