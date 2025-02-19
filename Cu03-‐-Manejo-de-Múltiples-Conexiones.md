@@ -3,26 +3,23 @@
 | Código | Información |
 | ------------- | ------------- |
 | Nombre | Manejo de Múltiples Conexiones |
-| Descripción | Consultar una tarjeta de crédito por numero de tarjeta y opcionalmente por un rango de fechas, luego de esto retornara de la base de datos la información asociada al numero de tarjeta y al rango de fechas, si no existe arroja un mensaje de error.|
-| Datos de entrada | numero_tarjeta |
-| Datos de salida | id_compra, numero_tarjeta, fecha, monto, descripcion |
+| Descripción | Posibilidad de crear y realizar varias conexiones simultaneas "Clientes" hacia el servidor usando el protocolo TCP y Sockets.|
+| Datos de entrada | N/A |
+| Datos de salida | N/A |
 | Actor | Cliente |
-| Requerimientos base | [Rq02](https://github.com/Bri0714/Cliente-Servidor/wiki/Requerimientos) |
+| Requerimientos base | [Rq03](https://github.com/Bri0714/Cliente-Servidor/wiki/Requerimientos) |
 | Autor | AndrewP05 / Bri0714 – 18/02/2025 |
 
 ## Flujo
 
 | Actor | Sistema |
 | ------------- | ------------- |
-| 1. Registrar los datos de entrada |  |
-| 2. Enviar la solicitud al servidor | 2.1. Validar los datos y realizar la consulta |
-|  | 2.2. Enviar la respuesta con los datos de salida |
-| 4. Mostrar los datos al cliente |  |
+| 1. Varios clientes inician conexión con el servidor | 1.1. El servidor gestiona cada conexión en un hilo independiente |
+| 2. Cada cliente realiza diferentes solicitudes | 2.1. El servidor responde a cada cliente sin interferencias |
+
 
 ## Excepciones
 
 | Paso | Solución |
 | ------------- | ------------- |
-| 1. Si el numero_tarjeta no se encuentra en la Base de Datos | 1.1. Mensaje que notifica que no se encontró una tarjeta con ese numero de tarjeta |
-| 2. Si el numero_tarjeta no tiene transacciones asociadas | 2.1. Mensaje que notifica que no se encontró transacciones con ese numero de tarjeta |
-| 3. Si el numero_tarjeta no tiene transacciones en las fechas estipuladas| 3.1. Mensaje que notifica que no se encontró transacciones en el rango de fecha seleccionado |
+| 1. Si el servidor recibe demasiadas conexiones simultáneas | 1.1. Se rechazan nuevas conexiones hasta liberar recursos |
