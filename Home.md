@@ -43,8 +43,8 @@ Si aún no tienes Visual Studio Code instalado, sigue estos pasos:
 
 ### **3️⃣ Configurar Dependencias**  
 - La aplicación usa **SQLite3** y **Datatime**. Asegúrate de agregar las librerías necesarias en Visual Studio Code:  
-  1. En la terminal de python escribe **python -m venv venv**.  
-  2. Ahora activamos el entorno virtual en la terminal **venv\Scripts\activate**.  
+  1. En la terminal de python escribe `python -m venv venv`.  
+  2. Ahora activamos el entorno virtual en la terminal `venv\Scripts\activate`.  
   3. Importamos las librerias 
 ```python
 import sqlite3
