@@ -2,7 +2,7 @@
 
 | Código | Información |
 | ------------- | ------------- |
-| Nombre | Consultar el Historial de una Tarjeta de Crédito |
+| Nombre | Manejo de Múltiples Conexiones |
 | Descripción | Consultar una tarjeta de crédito por numero de tarjeta y opcionalmente por un rango de fechas, luego de esto retornara de la base de datos la información asociada al numero de tarjeta y al rango de fechas, si no existe arroja un mensaje de error.|
 | Datos de entrada | numero_tarjeta |
 | Datos de salida | id_compra, numero_tarjeta, fecha, monto, descripcion |
