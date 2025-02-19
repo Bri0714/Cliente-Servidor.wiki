@@ -24,4 +24,3 @@
 | Paso | Solución |
 | ------------- | ------------- |
 | 1. Si el id_cliente no se encuentra en la Base de Datos | 1.1. Mensaje que notifica que no se encontró un cliente con ese ID |
-| 2. Si no hay transacciones en las fechas estipuladas | 2.1. Mensaje que notifica que no hay movimientos en las fechas estipuladas |
