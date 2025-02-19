@@ -59,14 +59,3 @@ import datetime
 3. Ejecuta el servidor en la terminal: `python Servidor/Controlador/Controlador.py`  
 
 ---
-
-## **Pruebas y Validaciones**  
-🔹 **Restricciones Implementadas:**  
-✅ 
-
-🔹 **Casos de Prueba:**  
-- ✅  
--  ❌  
-
-
----
