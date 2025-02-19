@@ -5,7 +5,7 @@
 | Nombre | Consultar cliente y sus tarjetas de crédito |
 | Descripción | consulta un cliente con su ID. Luego retorna la información almacenada en la Base de Datos, si no existe arroja un mensaje diciendo que no posee tarjetas de crédito.|
 | Datos de entrada | id_cliente, opcional (fecha_inicio, fecha_fin) |
-| Datos de salida | nombre, nombre_banco, numero_tarjeta, cupo_total, fecha, monto, descripcion |
+| Datos de salida | nombre, nombre_banco, numero_tarjeta, cupo_total, cupo_disponible |
 | Actor | Cliente |
 | Requerimientos base | [Rq01]() |
 | Autor | AndrewP05 / Bri0714 – 18/02/2025 |
