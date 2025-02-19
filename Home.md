@@ -58,4 +58,3 @@ import datetime
 2. Abre el archivo **Controlador.py** en la ubicación `Servidor/Controlador/Controlador.py`.   
 3. Ejecuta el servidor en la terminal: `python Servidor/Controlador/Controlador.py`  
 
----
