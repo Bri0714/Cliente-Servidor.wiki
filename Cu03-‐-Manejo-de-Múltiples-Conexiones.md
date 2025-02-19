@@ -7,7 +7,7 @@
 | Datos de entrada | N/A |
 | Datos de salida | N/A |
 | Actor | Cliente |
-| Requerimientos base | [Rq03](https://github.com/Bri0714/Cliente-Servidor/wiki/Requerimientos) |
+| Requerimientos base | [Rq01](https://github.com/Bri0714/Cliente-Servidor/wiki/Requerimientos) |
 | Autor | AndrewP05 / Bri0714 – 18/02/2025 |
 
 ## Flujo
