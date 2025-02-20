@@ -54,10 +54,10 @@ import datetime
 
 
 ### **4️⃣ Ejecutar la Aplicación**  
-1. Entramos al **cmd** y escribimos el comando: `cd C:\Users\tibur\Desktop\Cliente-Servidor-main\Cliente-Servidor-main`
+1. Entramos al **cmd** y escribimos el comando: `cd ruta del la carpeta cliente-servidor-main`
 2. Luego escribimos `cd Servidor`
 3. Al estar en la carpeta Servidor escribimos `Python Vista/vista.py` donde luego se mostrara que la creación de las tablas y la conexión entre el servidor y la base de datos.
-4. Abrimos otra ventana **cmd** y escribimos de nuevo el comando: `cd C:\Users\tibur\Desktop\Cliente-Servidor-main\Cliente-Servidor-main`
+4. Abrimos otra ventana **cmd** y escribimos de nuevo el comando: `cd ruta del la carpeta cliente-servidor-main`
 5. Luego escribimos `cd Cliente`
 6. Al estar dentro de la carpeta cliente escribimos `cd env/scripts`
 7. Escribimos `.\activate`
