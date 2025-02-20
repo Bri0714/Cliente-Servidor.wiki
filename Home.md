@@ -42,9 +42,9 @@ Si aún no tienes Visual Studio Code instalado, sigue estos pasos:
 3. Navega hasta la carpeta donde clonaste el repositorio y ábrelo.  
 
 ### **3️⃣ Configurar Dependencias**  
-- La aplicación usa **SQLite3** y **Datatime**. Asegúrate de agregar las librerías necesarias en Visual Studio Code:  
-  1. En la terminal de python escribe `python -m venv venv`.  
-  2. Ahora activamos el entorno virtual en la terminal `venv\Scripts\activate`.  
+- La aplicación usa **flet**, **SQLite3** y **Datatime**. Asegúrate de agregar las librerías necesarias en Visual Studio Code:  
+  1. En la terminal de python escribe `pip install flet`.  
+ 
   3. Importamos las librerias 
 ```python
 import sqlite3
