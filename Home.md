@@ -54,7 +54,14 @@ import datetime
 
 
 ### **4️⃣ Ejecutar la Aplicación**  
-1. En la barra lateral de Visual Studio Code, abre la carpeta Servidor.  
-2. Abre el archivo **Controlador.py** en la ubicación `Servidor/Controlador/Controlador.py`.   
-3. Ejecuta el servidor en la terminal: `python Servidor/Controlador/Controlador.py`  
+1. Entramos al **cmd** y escribimos el comando: `cd C:\Users\tibur\Desktop\Cliente-Servidor-main\Cliente-Servidor-main`
+2. Luego escribimos `cd Servidor`
+3. Al estar en la carpeta Servidor escribimos `Python Vista/vista.py` donde luego se mostrara que la creación de las tablas y la conexión entre el servidor y la base de datos.
+4. Abrimos otra ventana **cmd** y escribimos de nuevo el comando: `cd C:\Users\tibur\Desktop\Cliente-Servidor-main\Cliente-Servidor-main`
+5. Luego escribimos `cd Cliente`
+6. Al estar dentro de la carpeta cliente escribimos `cd env/scripts`
+7. Escribimos `.\activate`
+8. Volvemos a la ruta de la carpeta Cliente con el comando `cd ..` el cual pondremos dos veces
+9. Ya en la ruta de la carpeta Cliente escribiremos el siguiente comando: `Python main.py`
+10. Con esto nos mostrara la vista del cliente y tendremos tanto el Servidor como el Cliente ejecutándose
 
