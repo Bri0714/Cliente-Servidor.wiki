@@ -12,5 +12,5 @@
 | Código | Descripción | Usuario | Desarrollador |
 | ------------- | ------------- | ------------- | ------------- | 
 | Rq01 | El sistema debe permitir la comunicación usando _**TCP**_ entre un _**cliente**_ y un _**servidor**_ mediante _**sockets**_, gestionando _**múltiples**_ clientes simultáneamente. | N/A | Andres Puentes - Brian Amezquita |
-| Rq02 |  | N/A | Andres Puentes - Brian Amezquita |
+| Rq02 | El sistema debe permitirle al _**cliente**_ autenticarse y conectarse al _**servidor**_ una única vez simultáneamente, requiriéndole los datos: _**(id_cliente y password)**_. el sistema analizara los datos y de no estar registrado en la base de datos, el sistema le permitirá registrarse con los datos: _**(id_cliente, nombre y password)**_ los cuales se guardaran en la base de datos. De | N/A | Andres Puentes - Brian Amezquita |
 | Rq03 |  | N/A | Andres Puentes - Brian Amezquita |
