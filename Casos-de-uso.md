@@ -4,7 +4,7 @@
 | ------------- | ------------- | ------------- |
 |[Cu01](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu01-%E2%80%90-Consultar-un-cliente-y-sus-tarjetas-de-cr%C3%A9dito) | Consultar un cliente y sus tarjetas de crédito | Alta |
 |[Cu02](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu02-%E2%80%90-Consultar-el-Historial-de-una-Tarjeta-de-Cr%C3%A9dito) | Consultar el Historial de una Tarjeta de Crédito | Media |
-|[Cu03] | Solicitar tarjeta de crédito | Baja |
+|[Cu03](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu03-%E2%80%90-Solicitar-tarjeta-de-cr%C3%A9dito) | Solicitar tarjeta de crédito | Baja |
 |[Cu04] | Registrar Compra con Tarjeta | Baja |
 |[Cu05] | Registrar Pago de Tarjeta | Baja |
 |[Cu06] | Establecer Comunicación TCP entre Cliente y Servidor | Media |
