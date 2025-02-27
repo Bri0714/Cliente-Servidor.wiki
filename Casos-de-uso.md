@@ -9,4 +9,4 @@
 |[Cu05](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu05-%E2%80%90-Registrar-pago-de-tarjeta) | Registrar Pago de Tarjeta | Baja |
 |[Cu06](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu06-%E2%80%90-Manejo-de-M%C3%BAltiples-Conexiones) | Establecer Comunicación TCP entre Cliente y Servidor | Media |
 |[Cu07](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu07-%E2%80%90-Autenticaci%C3%B3n-y-Registro-del-cliente) | Autenticación y Registro del Cliente | Alta |
-|[Cu08] | Monitorización y Tolerancia a Fallos del Servidor | Alta |
+|[Cu08](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu08-%E2%80%90-Monitorizaci%C3%B3n-y-Tolerancia-a-Fallos-del-Servidor) | Monitorización y Tolerancia a Fallos del Servidor | Alta |
