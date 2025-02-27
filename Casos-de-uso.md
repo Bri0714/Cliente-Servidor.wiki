@@ -2,6 +2,11 @@
 
 | Código | Nombre clave | Prioridad |
 | ------------- | ------------- | ------------- |
-|[Cu01](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu01-%E2%80%90-Consultar-un-cliente-y-sus-tarjetas-de-cr%C3%A9dito) | Consultar un cliente y sus tarjetas de crédito | alta |
-|[Cu02](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu02-%E2%80%90-Consultar-el-Historial-de-una-Tarjeta-de-Cr%C3%A9dito) | Consultar el Historial de una Tarjeta de Crédito | media |
-|[Cu03](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu03-%E2%80%90-Manejo-de-M%C3%BAltiples-Conexiones) | Manejo de Múltiples Conexiones | alta |
+|[Cu01](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu01-%E2%80%90-Consultar-un-cliente-y-sus-tarjetas-de-cr%C3%A9dito) | Consultar un cliente y sus tarjetas de crédito | Alta |
+|[Cu02](https://github.com/Bri0714/Cliente-Servidor/wiki/Cu02-%E2%80%90-Consultar-el-Historial-de-una-Tarjeta-de-Cr%C3%A9dito) | Consultar el Historial de una Tarjeta de Crédito | Media |
+|[Cu03] | Solicitar tarjeta de crédito | Baja |
+|[Cu04] | Registrar Compra con Tarjeta | Baja |
+|[Cu05] | Registrar Pago de Tarjeta | Baja |
+|[Cu06] | Establecer Comunicación TCP entre Cliente y Servidor | Media |
+|[Cu07] | Autenticación y Registro del Cliente | Alta |
+|[Cu08] | Monitorización y Tolerancia a Fallos del Servidor | Alta |
