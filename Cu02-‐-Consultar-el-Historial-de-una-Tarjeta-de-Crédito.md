@@ -7,7 +7,7 @@
 | Datos de entrada | numero_tarjeta |
 | Datos de salida | id_compra, numero_tarjeta, fecha, monto, descripcion |
 | Actor | Cliente |
-| Requerimientos base | [Rq01](https://github.com/Bri0714/Cliente-Servidor/wiki/Requerimientos) |
+| Requerimientos base | [Rq01, Rq02](https://github.com/Bri0714/Cliente-Servidor/wiki/Requerimientos) |
 | Autor | AndrewP05 / Bri0714 – 18/02/2025 |
 
 ## Flujo
