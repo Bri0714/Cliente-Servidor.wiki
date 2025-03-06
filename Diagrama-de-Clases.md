@@ -2,6 +2,9 @@
 
 ![Diagrama de Clases  (3)](https://github.com/user-attachments/assets/53c1fe77-9fbb-4c07-99b8-6f28df0f96df)
 
+![image](https://github.com/user-attachments/assets/419ea44a-cdc5-4ede-901a-5295a68a6b1b)
+
+
 ## 📌 Relaciones de Dependencia en el Diagrama UML
 
 ### 1. **`ServidorVista` → `Controlador` (Dependencia "use")**
