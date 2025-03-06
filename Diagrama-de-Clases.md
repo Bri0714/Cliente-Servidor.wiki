@@ -2,7 +2,7 @@
 
 ![Diagrama de Clases  (3)](https://github.com/user-attachments/assets/53c1fe77-9fbb-4c07-99b8-6f28df0f96df)
 
-![image](https://github.com/user-attachments/assets/419ea44a-cdc5-4ede-901a-5295a68a6b1b)
+![Diagrama de Clases](https://github.com/user-attachments/assets/419ea44a-cdc5-4ede-901a-5295a68a6b1b)
 
 
 ## 📌 Relaciones de Dependencia en el Diagrama UML
@@ -32,6 +32,9 @@
 ## CLIENTE
 
 ![Diagrama de Clases  (4)](https://github.com/user-attachments/assets/0d7cd927-06ec-465a-96dc-024ae89a4b4a)
+
+![Diagrama de Clases](https://github.com/user-attachments/assets/b3f40840-23e9-4d0f-9ae7-1c09d08efde4)
+
 
 
 ## 📌 Relaciones de Dependencia en el Diagrama UML
