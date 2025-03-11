@@ -73,54 +73,49 @@ El **Controlador** implementa la lógica de negocio y coordina operaciones entre
 
 
 
-## 📌 Relaciones de Dependencia en el Diagrama UML
+## 📌 Relaciones de Dependencia en el Diagrama UML (Cliente)
 
 ### 1. **`ClienteVista` ➔ `ClienteControlador` (Composición)**
-
 - **Explicación**:  
-  La Vista (`ClienteVista`) inicializa y **posee** al Controlador. Relación fuerte: el Controlador no existe sin la Vista.
-- **Código**:  
+  La Vista, representada por `ClienteVista`, es responsable de la interfaz de usuario y la interacción con el usuario. En su constructor se crea e inyecta el `ClienteControlador`, estableciendo una relación de composición, ya que el controlador no tendría sentido sin la vista.
+- **Código**:
   ```python
+  import flet as ft
+  from Controlador.controlador import ClienteControlador
+
   class ClienteVista:
-      def __init__(self):
-          self.controlador = ClienteControlador(self)  # Inyección de dependencia
-  ```
+      def __init__(self, page: ft.Page):
+          self.page = page
+          # Inyección de dependencia: la vista crea y posee al controlador
+          self.controlador = ClienteControlador(self)
+          # ... (inicialización de controles y otros elementos de la UI)
 
-### 2. **`ClienteControlador` ➔ `ClienteModelo` (Composición)**
- 
-- **Explicación**:  
-  El Controlador **gestiona** el Modelo (`ClienteModelo`), encargado de comunicarse con el servidor.
-- **Código**:  
-  ```python
-  class ClienteControlador:
-      def __init__(self):
-          self.modelo = ClienteModelo()  # Acceso directo al Modelo
-  ```
+## 2. ClienteControlador ➔ ClienteModelo (Composición)
 
-### 3. **`ClienteControlador` ⇢ `ClienteVista` (Dependencia)**
+**Explicación:**  
+El `ClienteControlador` se encarga de la lógica de negocio y coordina la comunicación entre la vista y el servidor. Para ello, instancia el `ClienteModelo`, que se ocupa de la comunicación con el servidor, estableciendo así una relación de composición.
 
-- **Explicación**:  
-  El Controlador **usa métodos** de la Vista para actualizar la interfaz (ej: `mostrar_clientes()`), pero no la posee.
-- **Código**:  
-  ```python
-  class ClienteControlador:
-      def cargar_clientes(self):
-          self.vista.mostrar_clientes(...)  # Llamada a la Vista
-  ```
+**Código:**
+```python
+from Modelo.modelo import ClienteModelo
+import threading
+import time
 
-### 4. **`Main` ⇢ `ClienteVista` (Dependencia)**
+class ClienteControlador:
+    def __init__(self, vista):
+        # Acceso directo al Modelo: el controlador crea y posee al modelo
+        self.modelo = ClienteModelo()
+        self.vista = vista
+        self.ultimo_detalle = None
+        self.tarjeta_actual = None  # Almacena la tarjeta actualmente consultada
+        self.pending_actions = []   # Cola de acciones pendientes en caso de fallo
 
-- **Explicación**:  
-  La clase `Main` inicia la Vista (`ClienteVista`) pero no la controla después de su creación.
-- **Código**:  
-  ```python
-  def main(page):
-      ClienteVista(page)  # Creación sin retención de referencia
-  ```
+        # Inicia un hilo para monitorizar la conexión con el servidor
+        threading.Thread(target=self.monitor_conexion, daemon=True).start()
 
-**✅ Validación del MVC**:  
-Ambos lados (servidor/cliente) cumplen con la separación de responsabilidades:
-- **Modelo**: Solo datos/lógica de negocio.
-- **Vista**: Solo UI/comunicación.
-- **Controlador**: Intermediario sin estado propio.
-```
+    # Ejemplo de método donde se utiliza la vista para actualizar la UI
+    def cargar_clientes(self):
+        # Se obtiene la lista de clientes y se actualiza la vista
+        clientes = self.modelo.enviar_peticion({"accion": "listar_clientes"})
+        self.vista.mostrar_clientes(clientes)
+
