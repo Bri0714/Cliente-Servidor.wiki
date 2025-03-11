@@ -119,3 +119,22 @@ class ClienteControlador:
         clientes = self.modelo.enviar_peticion({"accion": "listar_clientes"})
         self.vista.mostrar_clientes(clientes)
 
+## 3. ClienteControlador ⇢ ClienteVista (Dependencia)
+
+**Explicación:**  
+Aunque el controlador posee el modelo, para actualizar la interfaz y notificar cambios, usa métodos de la vista. Esta dependencia es direccional: el controlador llama a funciones en la vista (por ejemplo, para mostrar mensajes, detalles o actualizar controles), pero no controla la existencia de la vista.
+
+**Código:**
+```python
+class ClienteControlador:
+    # ... (otros métodos e inicialización)
+
+    def conectar_al_servidor(self):
+        respuesta = self.modelo.conectar()
+        if "mensaje" in respuesta:
+            # Uso de la vista para mostrar mensajes al usuario
+            self.vista.mostrar_mensaje(respuesta["mensaje"])
+            self.vista.habilitar_ver_detalles()
+        else:
+            self.vista.mostrar_mensaje("Error: No se pudo conectar al servidor")
+
