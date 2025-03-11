@@ -5,28 +5,63 @@
 ![Diagrama de Clases](https://github.com/user-attachments/assets/419ea44a-cdc5-4ede-901a-5295a68a6b1b)
 
 
-## 📌 Relaciones de Dependencia en el Diagrama UML
+# Relaciones de Dependencia en el Diagrama UML
 
-### 1. **`ServidorVista` → `Controlador` (Dependencia "use")**
+## 1. `ServidorVista` → `Controlador` (Dependencia "use")
 - **Descripción**:  
-  La Vista (`ServidorVista`) **usa** al Controlador para procesar las peticiones recibidas desde los clientes.
+  La capa de Vista, representada por `ServidorVista`, se encarga de gestionar las conexiones y peticiones de los clientes. Para procesar estas solicitudes, la vista **usa** al `Controlador`, que actúa como intermediario entre la presentación (Vista) y la lógica de negocio/datos (Modelo).
 
-
-- **En Código**:  
+- **En Código**:
   ```python
   class ServidorVista:
-      def __init__(self):
-          self.controlador = Controlador()  # Instancia directa del Controlador
+      def __init__(self, host="localhost", puerto=5000):
+          # Configuración del servidor y conexión de red
+          self.host = host
+          self.puerto = puerto
+          self.servidor = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+          self.servidor.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+          # Dependencia directa: instanciamiento del Controlador
+          self.controlador = Controlador()
+          self.ejecutando = True
 
-### 1. **`Controlador → BaseDeDatos (Dependencia "use")**
-- **Descripción**:  
-   El Controlador usa el Modelo (BaseDeDatos) para acceder y manipular los datos de la base de datos
+# 2. Controlador → BaseDeDatos (Dependencia "use")
 
-- **En Código**:  
-  ```python
-  class Controlador:
+## Descripción
+El **Controlador** implementa la lógica de negocio y coordina operaciones entre la vista y el modelo. Utiliza la clase `BaseDeDatos` (Modelo) para gestionar:
+- Conexiones a bases de datos
+- Ejecución de consultas
+- Modificaciones de datos
+
+**Propósito**: Separar la lógica de acceso a datos de la lógica de negocio.
+
+## En Código
+```python
+class Controlador:
     def __init__(self):
-        self.db = BaseDeDatos()  # Instancia directa del Modelo (BD)
+        # Dependencia directa: instanciamiento del Modelo (BaseDeDatos)
+        self.db = BaseDeDatos()
+        # Lock para manejo de concurrencia en operaciones críticas
+        self.bloqueo = Lock()
+        self.tarjetas_bloqueadas = {}  # Diccionario para controlar bloqueos en tarjetas
+
+## 3. Otros Aspectos Relevantes del Sistema
+
+### Gestión de la Base de Datos en `BaseDeDatos`:
+- Se establece la conexión a una base de datos **SQLite**.
+- Se crean las tablas necesarias (`cliente`, `tarjeta`, `compras` y `pago`) si no existen.
+- Se implementan métodos para:
+  - Precargar datos.
+  - Registrar clientes, tarjetas, compras y pagos.
+  - Consultar detalles (por cliente o por tarjeta).
+
+### Concurrencia y Seguridad en el `Controlador`:
+- El `Controlador` utiliza un objeto **Lock** para prevenir condiciones de carrera.
+- Se aplican mecanismos de bloqueo temporal en las tarjetas durante consultas o actualizaciones concurrentes.
+
+### Comunicación Cliente-Servidor en `ServidorVista`:
+- La clase `ServidorVista` implementa un **servidor basado en sockets** que, mediante **hilos**, atiende múltiples clientes de forma concurrente.
+- Cada petición del cliente se procesa mediante el `Controlador`, asegurando la **separación de responsabilidades**.
+
 
 
 ## CLIENTE
