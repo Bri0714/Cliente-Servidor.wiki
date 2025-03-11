@@ -143,7 +143,7 @@ Aunque el controlador posee el modelo, para actualizar la interfaz y notificar c
 **Explicación:**  
 La función principal (o el punto de entrada) del cliente crea la instancia de `ClienteVista` y la inicia, estableciendo una relación de dependencia. A partir de ese momento, la vista se encarga de gestionar la interfaz y la interacción con el usuario.
 
-**Código:**
+**Código:**: 
    ```python
    import flet as ft
    from ClienteVista import ClienteVista
