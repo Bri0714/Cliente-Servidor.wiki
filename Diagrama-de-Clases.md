@@ -34,15 +34,16 @@ El **Controlador** implementa la lógica de negocio y coordina operaciones entre
 
 **Propósito**: Separar la lógica de acceso a datos de la lógica de negocio.
 
-## En Código
-```python
-class Controlador:
-    def __init__(self):
-        # Dependencia directa: instanciamiento del Modelo (BaseDeDatos)
-        self.db = BaseDeDatos()
-        # Lock para manejo de concurrencia en operaciones críticas
-        self.bloqueo = Lock()
-        self.tarjetas_bloqueadas = {}  # Diccionario para controlar bloqueos en tarjetas
+- ## ¨**En Código**:
+  ```python
+  class Controlador:
+      def __init__(self):
+          # Dependencia directa: instanciamiento del Modelo (BaseDeDatos)
+          self.db = BaseDeDatos()
+          # Lock para manejo de concurrencia en operaciones críticas
+          self.bloqueo = Lock()
+          self.tarjetas_bloqueadas = {}  # Diccionario para controlar bloqueos en tarjetas
+
 
 ## 3. Otros Aspectos Relevantes del Sistema
 
