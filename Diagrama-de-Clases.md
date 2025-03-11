@@ -143,7 +143,7 @@ Aunque el controlador posee el modelo, para actualizar la interfaz y notificar c
 **Explicación:**  
 La función principal (o el punto de entrada) del cliente crea la instancia de `ClienteVista` y la inicia, estableciendo una relación de dependencia. A partir de ese momento, la vista se encarga de gestionar la interfaz y la interacción con el usuario.
 
-**Código:**: 
+- **Código:**: 
    ```python
    import flet as ft
    from ClienteVista import ClienteVista
@@ -155,6 +155,8 @@ La función principal (o el punto de entrada) del cliente crea la instancia de `
    # La función 'ft.app(target=main)' se encarga de iniciar la aplicación Flet.
    if __name__ == "__main__":
        ft.app(target=main)
+
+
 
 ## ✅ Validación del MVC (Modelo-Vista-Controlador)
 
