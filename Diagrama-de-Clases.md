@@ -125,16 +125,44 @@ El `ClienteControlador` se encarga de la lógica de negocio y coordina la comuni
 Aunque el controlador posee el modelo, para actualizar la interfaz y notificar cambios, usa métodos de la vista. Esta dependencia es direccional: el controlador llama a funciones en la vista (por ejemplo, para mostrar mensajes, detalles o actualizar controles), pero no controla la existencia de la vista.
 
 **Código:**
-```python
-class ClienteControlador:
-    # ... (otros métodos e inicialización)
+   ```python
+   class ClienteControlador:
+       # ... (otros métodos e inicialización)
 
-    def conectar_al_servidor(self):
-        respuesta = self.modelo.conectar()
-        if "mensaje" in respuesta:
-            # Uso de la vista para mostrar mensajes al usuario
-            self.vista.mostrar_mensaje(respuesta["mensaje"])
-            self.vista.habilitar_ver_detalles()
-        else:
-            self.vista.mostrar_mensaje("Error: No se pudo conectar al servidor")
+       def conectar_al_servidor(self):
+           respuesta = self.modelo.conectar()
+           if "mensaje" in respuesta:
+               # Uso de la vista para mostrar mensajes al usuario
+               self.vista.mostrar_mensaje(respuesta["mensaje"])
+               self.vista.habilitar_ver_detalles()
+           else:
+               self.vista.mostrar_mensaje("Error: No se pudo conectar al servidor")
+
+## 4. Main ⇢ ClienteVista (Dependencia)
+
+**Explicación:**  
+La función principal (o el punto de entrada) del cliente crea la instancia de `ClienteVista` y la inicia, estableciendo una relación de dependencia. A partir de ese momento, la vista se encarga de gestionar la interfaz y la interacción con el usuario.
+
+**Código:**
+   ```python
+   import flet as ft
+   from ClienteVista import ClienteVista
+
+   def main(page: ft.Page):
+       # Creación e inicialización de la vista; la referencia se pasa internamente
+       ClienteVista(page)
+
+   # La función 'ft.app(target=main)' se encarga de iniciar la aplicación Flet.
+   if __name__ == "__main__":
+       ft.app(target=main)
+
+## ✅ Validación del MVC (Modelo-Vista-Controlador)
+
+En esta arquitectura:
+
+- **Modelo:** `ClienteModelo` se encarga de la lógica de comunicación con el servidor y la manipulación de datos.
+- **Vista:** `ClienteVista` es responsable de la interfaz de usuario y la interacción directa con el usuario, usando Flet para crear la UI.
+- **Controlador:** `ClienteControlador` actúa como intermediario, coordinando la comunicación entre la Vista y el Modelo, sin poseer estado propio significativo.
+
+
 
