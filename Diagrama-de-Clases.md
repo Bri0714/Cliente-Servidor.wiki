@@ -95,29 +95,29 @@ El **Controlador** implementa la lógica de negocio y coordina operaciones entre
 **Explicación:**  
 El `ClienteControlador` se encarga de la lógica de negocio y coordina la comunicación entre la vista y el servidor. Para ello, instancia el `ClienteModelo`, que se ocupa de la comunicación con el servidor, estableciendo así una relación de composición.
 
-**Código:**
-```python
-from Modelo.modelo import ClienteModelo
-import threading
-import time
+- **Código:**: 
+   ```python
+   from Modelo.modelo import ClienteModelo
+   import threading
+   import time
 
-class ClienteControlador:
-    def __init__(self, vista):
-        # Acceso directo al Modelo: el controlador crea y posee al modelo
-        self.modelo = ClienteModelo()
-        self.vista = vista
-        self.ultimo_detalle = None
-        self.tarjeta_actual = None  # Almacena la tarjeta actualmente consultada
-        self.pending_actions = []   # Cola de acciones pendientes en caso de fallo
+   class ClienteControlador:
+       def __init__(self, vista):
+           # Acceso directo al Modelo: el controlador crea y posee al modelo
+           self.modelo = ClienteModelo()
+           self.vista = vista
+           self.ultimo_detalle = None
+           self.tarjeta_actual = None  # Almacena la tarjeta actualmente consultada
+           self.pending_actions = []   # Cola de acciones pendientes en caso de fallo
 
-        # Inicia un hilo para monitorizar la conexión con el servidor
-        threading.Thread(target=self.monitor_conexion, daemon=True).start()
+          # Inicia un hilo para monitorizar la conexión con el servidor
+          threading.Thread(target=self.monitor_conexion, daemon=True).start()
 
-    # Ejemplo de método donde se utiliza la vista para actualizar la UI
-    def cargar_clientes(self):
-        # Se obtiene la lista de clientes y se actualiza la vista
-        clientes = self.modelo.enviar_peticion({"accion": "listar_clientes"})
-        self.vista.mostrar_clientes(clientes)
+       # Ejemplo de método donde se utiliza la vista para actualizar la UI
+       def cargar_clientes(self):
+           # Se obtiene la lista de clientes y se actualiza la vista
+           clientes = self.modelo.enviar_peticion({"accion": "listar_clientes"})
+           self.vista.mostrar_clientes(clientes)
 
 ## 3. ClienteControlador ⇢ ClienteVista (Dependencia)
 
