@@ -124,7 +124,7 @@ El `ClienteControlador` se encarga de la lógica de negocio y coordina la comuni
 **Explicación:**  
 Aunque el controlador posee el modelo, para actualizar la interfaz y notificar cambios, usa métodos de la vista. Esta dependencia es direccional: el controlador llama a funciones en la vista (por ejemplo, para mostrar mensajes, detalles o actualizar controles), pero no controla la existencia de la vista.
 
-**Código:**
+- **Código**:
    ```python
    class ClienteControlador:
        # ... (otros métodos e inicialización)
